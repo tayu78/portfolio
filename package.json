@@ -1,34 +1,9 @@
 {
   "name": "portfolio",
-  "version": "0.1.0",
   "private": true,
+  "engines": { "node": "22.x" },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "@emotion/react": "^11.10.8",
-    "@emotion/styled": "^11.10.8",
-    "@mui/icons-material": "^5.11.16",
-    "@mui/material": "^5.12.2",
-    "@types/node": "18.15.10",
-    "@types/react": "18.0.30",
-    "@types/react-dom": "18.0.11",
-    "eslint": "8.36.0",
-    "eslint-config-next": "13.2.4",
-    "framer-motion": "^10.12.16",
-    "next": "13.2.4",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-responsive": "^9.0.2",
-    "react-vertical-timeline-component": "^3.6.0",
-    "sass": "^1.62.1",
-    "swiper": "^9.2.4",
-    "typescript": "5.0.2"
-  },
-  "devDependencies": {
-    "@types/react-vertical-timeline-component": "^3.3.3"
+    "dev": "python3 -m http.server 8000 --bind 127.0.0.1 --directory public",
+    "test": "node --check public/jutsu.js && node --check public/site.js && node --check public/portfolio.js && node --test"
   }
 }

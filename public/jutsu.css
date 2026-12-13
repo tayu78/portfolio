@@ -1,0 +1,145 @@
+/* Shadow Clone */
+#about {display:grid;grid-template-columns:1.7fr 1fr;gap:4%;align-items:center}
+.clones {display:grid;justify-items:center;align-content:center;gap:6px;min-width:0}
+.clone-stage {position:relative;display:block;width:100%;max-width:395px;aspect-ratio:2.35}
+.clone-stage img {
+  position:absolute;bottom:0;left:29%;width:42%;height:auto;
+  filter:drop-shadow(0 4px 2px #3321171c);transform-origin:50% 100%;
+}
+.dark .clone-stage img,.dark .dash {filter:drop-shadow(0 0 4px #ffffff40)}
+.double,.poof,.dash i,.substitute {opacity:0;pointer-events:none}
+.left {--side:-1}
+.right {--side:1}
+.casting .original {animation:gather 2.8s ease-out both}
+.casting .double {animation:clone 2.8s ease-out both}
+@keyframes gather {
+  0%,20%,79%,100% {transform:translateY(0)}
+  10%,87% {transform:translateY(4%)}
+  28%,73% {transform:translateY(-5%)}
+}
+@keyframes clone {
+  0%,10% {opacity:0;transform:translateX(0) scale(.75)}
+  17% {opacity:.9}
+  26% {opacity:1;transform:translate(calc(var(--side) * 83%),-9%) scale(.8) rotate(calc(var(--side) * 9deg))}
+  34%,72% {opacity:.97;transform:translate(calc(var(--side) * 76%),0) scale(.78) rotate(calc(var(--side) * 6deg))}
+  81% {opacity:.95;transform:translate(calc(var(--side) * 80%),-5%) scale(.78)}
+  91%,100% {opacity:0;transform:translateX(0) scale(.5)}
+}
+.poof {
+  position:absolute;left:calc(50% + var(--side) * 31%);top:68%;
+  font-size:clamp(9px,1.15vw,16px);width:3em;height:2.6em;
+  background:#f6f1e5;border-radius:50%;margin:-1.3em 0 0 -1.5em;
+  box-shadow:1.15em .25em #f2ede2,-1.15em 0 #eee7d9,.7em -.95em #f9f6ee,-.65em -.8em #fffdf6,0 .6em #dad1bf;
+  filter:drop-shadow(0 1px 1px #5c4b353d);
+}
+.casting .clone-stage .poof {animation:vanish .61s .33s both,vanish .55s 2.15s both}
+@keyframes vanish {
+  0% {transform:scale(.26);opacity:0}
+  28% {opacity:1;transform:scale(1.2)}
+  100% {opacity:0;transform:translate(calc(var(--side) * 16%),-115%) scale(1.45)}
+}
+
+/* Flash Step */
+.route {display:block;position:relative;width:100%;background:var(--paper);margin-top:12px}
+.path-intro .route img {margin:0}
+.places {align-items:center;position:relative}
+.dash {position:absolute;inset:0;pointer-events:none}
+.dash i {
+  position:absolute;display:block;width:22%;aspect-ratio:1;
+  background:url('seal-ninja.png') center / contain no-repeat;
+  top:40%;left:11%;transform-origin:50% 90%;
+}
+.dash i:after {
+  content:"";position:absolute;right:83%;top:62%;width:86%;height:18%;
+  background:linear-gradient(90deg,transparent,var(--accent));
+  clip-path:polygon(0 15%,100% 0,100% 20%,0 15%,0 69%,85% 40%,100% 70%,0 69%,0 98%,100% 82%,90% 99%,0 99%);
+}
+.casting .dash i {animation:flash-step 1.95s ease-in-out both}
+.casting .dash i:nth-child(2) {animation-delay:.07s;filter:opacity(.45)}
+.casting .dash i:nth-child(3) {animation-delay:.14s;filter:opacity(.22)}
+@keyframes flash-step {
+  0% {opacity:0;transform:translate(-25%,15%) scale(.6)}
+  12%,22% {opacity:1;transform:translate(0,0) rotate(3deg)}
+  41% {transform:translate(105%,-89%) rotate(13deg)}
+  56% {transform:translate(145%,0) rotate(8deg)}
+  69% {transform:translate(215%,-65%) rotate(11deg)}
+  80%,90% {opacity:1;transform:translate(265%,3%)}
+  100% {opacity:0;transform:translate(282%,-14%) scale(.65)}
+}
+
+/* Substitution */
+.sample {position:relative;isolation:isolate}
+.substitute {position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.substitute .poof {font-size:20px;top:56%;left:calc(50% + var(--side) * 12%)}
+.log {
+  width:100px;height:51px;border:2px solid #593d2a;border-radius:19% 10% 10% 19%;
+  background:repeating-linear-gradient(-3deg,#865232 0 4px,#73412c 4px 6px,#b57743 7px 12px,#79442c 13px 16px);
+  position:relative;box-shadow:inset 0 5px #fbd9ad47,inset 0 -9px #24130530;
+}
+.log:after {
+  content:"";position:absolute;right:-12px;top:-2px;width:24px;height:100%;border-radius:50%;
+  background:repeating-radial-gradient(ellipse closest-side,#deaf73 0 2px,#a47144 3px 4px);
+  border:2px solid #593d2a;
+}
+.log:before {
+  content:"";position:absolute;left:32%;top:-20px;width:20px;height:19px;
+  border-radius:100% 0;background:#698452;box-shadow:inset -5px -2px #486939;transform:rotate(-20deg);
+}
+.sample.casting .substitute {animation:substitution .91s both}
+.sample.casting .log {animation:tumble .88s both}
+.sample.casting .substitute .poof {animation:vanish .5s both,vanish .42s .43s both}
+.sample.casting>:first-child {animation:materialize .83s ease-out both}
+@keyframes substitution {0%,100%{opacity:0} 8%,74%{opacity:1}}
+@keyframes tumble {
+  0% {opacity:0;transform:translateY(18px) rotate(-48deg) scale(.5)}
+  18% {opacity:1}
+  43% {transform:translateY(-28px) rotate(-12deg) scale(1)}
+  63% {opacity:1;transform:translateY(0) rotate(18deg)}
+  86%,100% {opacity:0;transform:translateY(35px) rotate(42deg) scale(.55)}
+}
+@keyframes materialize {0%,50% {opacity:.14;filter:blur(3px)}100% {opacity:1;filter:none}}
+
+/* One ink ripple per career milestone */
+.timeline summary.casting:before {animation:milestone .78s var(--delay) ease-out}
+@keyframes milestone {
+  0% {transform:scale(.88)}
+  24% {
+    transform:scale(1.17);background:var(--accent);
+    box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 40%,transparent);
+  }
+  80% {transform:scale(1);box-shadow:0 0 0 11px transparent}
+}
+
+/* A single staggered reveal for each skill list. */
+.skill.casting li {
+  animation:skill-arrival .42s cubic-bezier(.2,.75,.25,1)
+    calc(var(--delay, 0ms) + var(--row) * 52ms) backwards;
+}
+@keyframes skill-arrival {
+  from {opacity:0;transform:translateY(9px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@media(max-width:940px) {
+  .places {margin-inline:0}
+  header {gap:16px}
+  nav {gap:16px}
+}
+@media(max-width:790px) {
+  header {flex-wrap:wrap}
+  nav {order:3;width:100%;justify-content:space-between;gap:6px;border-top:1px solid var(--rule);padding-top:12px}
+  #about {grid-template-columns:1fr;gap:15px}
+  .clones {width:min(340px,100%);margin-inline:auto}
+  .clone-stage {aspect-ratio:2.55}
+  .path-intro .places {flex-wrap:wrap;gap:6px}
+}
+@media(max-width:700px) {
+  .places {margin-inline:3%}
+  .project-tabs {margin-top:12px}
+  .path-intro .route {margin:0}
+  .route {max-width:100%}
+  .substitute .poof {font-size:15px}
+}
+@media(max-width:380px) {
+  .brand {font-size:19px}
+  header {gap:12px}
+}
